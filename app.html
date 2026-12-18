@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Budget Planner</title>
+<style>
+body {
+    background: #fff5f7;
+    font-family: Arial, sans-serif;
+    color: #49363c;
+    text-align: center;
+}
+.planner {
+    background: white;
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+}
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 85%;
+}
+button {
+    background: #a65370;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<a href="scratch.html">Back to Events</a>
+
+<div class="planner">
+<h1>Event Budget Planner</h1>
+<p>Plan your dream event within your budget!</p>
+
+<input type="number" id="budget" placeholder="Total budget ($)" min="0">
+<input type="number" id="guests" placeholder="Number of guests" min="1">
+<input type="number" id="venue" placeholder="Venue cost ($)" min="0">
+<input type="number" id="food" placeholder="Food cost ($)" min="0">
+<input type="number" id="flowers" placeholder="Flowers cost ($)" min="0">
+<input type="number" id="music" placeholder="Entertainment cost ($)" min="0">
+
+<button onclick="calculate()">Calculate Budget</button>
+
+<h3 id="result"></h3>
+<p id="perGuest"></p>
+<p id="status"></p>
+</div>
+
+<script>
+function calculate() {
+    let budget = Number(document.getElementById("budget").value);
+    let guests = Number(document.getElementById("guests").value);
+    let total = 0;
+
+    for (let id of ["venue", "food", "flowers", "music"]) {
+        total += Number(document.getElementById(id).value);
+    }
+
+    let remaining = budget - total;
+
+    document.getElementById("result").textContent =
+        "Remaining budget: $" + remaining.toFixed(2);
+
+    document.getElementById("perGuest").textContent =
+        guests > 0 ? "Cost per guest: $" + (total / guests).toFixed(2)
+        : "Enter your guest count.";
+
+    document.getElementById("status").textContent =
+        remaining >= 0 ? "You're within budget!" : "You're over budget!";
+
+    document.getElementById("status").style.color =
+        remaining >= 0 ? "green" : "red";
+}
+</script>
+
+</body>
+</html>
