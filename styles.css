@@ -1,0 +1,34 @@
+body {
+    background-color: #fff5f7;
+    font-family: Arial, sans-serif;
+    color: #49363c;
+    margin: 40px;
+}
+
+h1 {
+    color: #a65370;
+    text-align: center;
+}
+
+h2 {
+    color: #a65370;
+}
+
+.section {
+    position: relative;
+    background-color: white;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 800px;
+}
+
+a {
+    color: #a65370;
+    font-weight: bold;
+}
+
+img, iframe {
+    max-width: 100%;
+    border-radius: 10px;
+}
